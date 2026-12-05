@@ -1,0 +1,39 @@
+# Render blueprint for the AI service. In Render: New > Blueprint > pick this repo.
+# Secrets are NOT stored here (sync: false): you paste them in the Render dashboard.
+services:
+  - type: web
+    name: studypilot-ai
+    runtime: docker
+    rootDir: services/ai
+    dockerfilePath: ./Dockerfile
+    region: singapore        # closest Render region to India
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS   # e.g. https://studypilot.vercel.app,http://localhost:3000
+        sync: false
+      - key: RESEND_API_KEY      # optional: email notifications
+        sync: false
+      - key: RESEND_FROM
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN  # optional: Telegram notifications
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: EMBEDDINGS          # "off" on the free plan (image built without the ML library)
+        value: "off"
+      - key: LLM_PROVIDER        # built-in AI (decisions 0014, 0017): off | groq | gemini | anthropic | ...
+        value: "off"
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_API_KEY         # the built-in AI's key (server-side secret)
+        sync: false
+      - key: ANTHROPIC_API_KEY   # only with LLM_PROVIDER=anthropic (needs the anthropic package)
+        sync: false

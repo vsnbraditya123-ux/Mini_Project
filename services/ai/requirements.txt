@@ -1,0 +1,12 @@
+# Runtime dependencies (all on the CLAUDE.md allowed list).
+fastapi>=0.115
+uvicorn>=0.32
+pydantic>=2.9
+httpx>=0.27
+pymupdf>=1.24
+scikit-learn>=1.5
+pytesseract>=0.3.10
+rapidfuzz>=3
+pandas>=2.2
+dateparser>=1.2
+anthropic>=2.14  # approved 2026-11-30: Claude option for students' own keys (#11)
